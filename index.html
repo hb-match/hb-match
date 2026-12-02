@@ -5,188 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Hierarchical Structural Consensus for Global LiDAR Localization in BIM</title>
-<meta name="description" content="Anonymous project page for a double-blind submission. Global LiDAR localization in BIM under as-built deviation, and a construction-site dataset.">
+<meta name="description" content="Global LiDAR localization in BIM on an active construction site. No initial guess, no IMU, no training data.">
 <style>
-  :root {
-    --bg: #ffffff; --ink: #191919; --ink2: #5c5c5c; --line: #e6e6e6; --soft: #f6f7f9;
-    --acc: #257de0; --acc-soft: #e8f1fc; --max: 1040px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #121314; --ink: #ececec; --ink2: #a3a3a3; --line: #2a2c2f; --soft: #1a1c1e;
-            --acc: #4f9cf0; --acc-soft: #16263a; }
-    .fig img.light { background: #fff; border-radius: 6px; }
-  }
+  :root { --ink: #222; --muted: #666; --line: #e8e8e8; --soft: #f7f7f8; --acc: #1f6fd1; --max: 960px; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-  header { padding: 64px 0 28px; text-align: center; }
-  h1 { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.2; margin: 0 0 18px; letter-spacing: -0.01em; }
-  .venue { color: var(--ink2); font-size: 15px; margin: 0 0 22px; }
-  .buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px;
-         background: var(--ink); color: var(--bg); text-decoration: none; font-size: 15px; font-weight: 600; }
-  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-  .btn[aria-disabled="true"] { opacity: .55; cursor: default; }
-  .hero { margin: 8px auto 0; }
-  video, .fig img { width: 100%; display: block; border-radius: 10px; }
-  video { background: #000; }
-  .cap { color: var(--ink2); font-size: 14.5px; line-height: 1.5; margin: 10px 2px 0; }
-  section { padding: 44px 0 8px; border-top: 1px solid var(--line); margin-top: 44px; }
-  h2 { font-size: 26px; margin: 0 0 16px; letter-spacing: -0.01em; }
-  h3 { font-size: 19px; margin: 30px 0 10px; }
+  body { margin: 0; color: var(--ink); background: #fff;
+         font: 17px/1.65 "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+  .wide { max-width: 1180px; }
+  /* header */
+  .hero-head { text-align: center; padding: 56px 0 18px; }
+  .short { font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); font-weight: 700; margin: 0 0 12px; }
+  h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.18; margin: 0 auto 18px; max-width: 900px; font-weight: 700; letter-spacing: -.01em; }
+  .authors { font-size: 19px; margin: 0; }
+  .affil { font-size: 15.5px; color: var(--muted); margin: 4px 0 20px; }
+  .links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: #363636;
+         color: #fff; text-decoration: none; font-size: 15.5px; font-weight: 500; line-height: 1.4; }
+  .btn:hover { background: #222; }
+  .btn.soon { background: #8a8a8a; cursor: default; }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+  /* media */
+  video, figure img { width: 100%; display: block; border-radius: 8px; }
+  video { background: #111; }
+  figure { margin: 0; }
+  figcaption, .cap { color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 10px; text-align: center; }
+  .teaser { padding: 16px 0 6px; }
+  .tagline { text-align: center; font-size: 20px; line-height: 1.5; margin: 22px auto 0; max-width: 820px; }
+  .tagline b { color: var(--acc); }
+  /* sections */
+  section { padding: 46px 0 6px; }
+  h2 { font-size: 30px; text-align: center; margin: 0 0 20px; font-weight: 700; letter-spacing: -.01em; }
+  h3 { font-size: 21px; margin: 28px 0 12px; text-align: center; }
   p { margin: 0 0 14px; }
-  .lead { font-size: 18px; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 26px 0 6px; }
-  .stat { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; }
-  .stat b { display: block; font-size: 28px; line-height: 1.1; color: var(--acc); letter-spacing: -0.02em; }
-  .stat span { font-size: 14px; color: var(--ink2); line-height: 1.35; display: block; margin-top: 6px; }
-  .fig { margin: 18px 0 8px; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .floorcard h4 { margin: 0 0 8px; font-size: 16px; }
-  .floorcard h4 small { color: var(--ink2); font-weight: 400; }
-  table { width: 100%; border-collapse: collapse; font-size: 15.5px; margin: 10px 0 6px;
-          font-variant-numeric: tabular-nums; }
-  th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+  .abstract p { text-align: justify; hyphens: auto; }
+  .sep { border: 0; border-top: 1px solid var(--line); margin: 46px 0 0; }
+  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 30px 0 0; }
+  .num { text-align: center; padding: 16px 8px; border-radius: 10px; background: var(--soft); }
+  .num b { display: block; font-size: 30px; line-height: 1.1; color: var(--acc); letter-spacing: -.02em; }
+  .num span { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+  ul.bul { padding-left: 22px; margin: 6px 0 22px; }
+  ul.bul li { margin: 8px 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .two h4 { margin: 0 0 8px; font-size: 16.5px; text-align: center; }
+  .two .cap { margin-top: 8px; }
+  .cmp .cap b.ok { color: #1f8a3a; } .cmp .cap b.bad { color: #c2410c; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 12px; text-align: center; border-bottom: 1px solid var(--line); }
   th:first-child, td:first-child { text-align: left; }
-  th { color: var(--ink2); font-weight: 600; font-size: 14px; }
-  tr.ours td { background: var(--acc-soft); font-weight: 700; }
-  .note { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
-          font-size: 15px; color: var(--ink2); }
-  ul.plain { padding-left: 20px; margin: 0 0 14px; }
-  ul.plain li { margin: 4px 0; }
-  footer { color: var(--ink2); font-size: 14px; text-align: center; padding: 44px 0 56px; margin-top: 44px;
-           border-top: 1px solid var(--line); }
+  thead th { border-bottom: 2px solid #cfcfcf; font-weight: 600; }
+  tr.ours td { background: #eef4fd; }
+  .tnote { font-size: 14px; color: var(--muted); text-align: center; margin: 6px 0 0; }
+  pre { background: var(--soft); border-radius: 8px; padding: 16px 18px; font-size: 14px; overflow-x: auto; line-height: 1.5; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; padding: 40px 0 52px; }
   @media (max-width: 760px) {
-    .stats { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; }
-    header { padding-top: 40px; } body { font-size: 16px; }
+    .numbers { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; }
+    body { font-size: 16px; } .hero-head { padding-top: 36px; }
   }
 </style>
 </head>
 <body>
-<header class="wrap">
+
+<header class="container hero-head">
+  <p class="short">Structure, not points</p>
   <h1>Hierarchical Structural Consensus for Global LiDAR Localization and Alignment in BIM under As-Built Deviation</h1>
-  <p class="venue">Anonymous authors · Under double-blind review</p>
-  <div class="buttons">
-    <a class="btn ghost" aria-disabled="true">Paper (after review)</a>
-    <a class="btn ghost" aria-disabled="true">Dataset (after review)</a>
-    <a class="btn" href="#dataset">Watch the walks</a>
-  </div>
+  <p class="authors">Anonymous Authors</p>
+  <p class="affil">Under double-blind review</p>
+  <nav class="links">
+    <a class="btn soon" aria-disabled="true" title="Available after the review">
+      <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3v5h5"/></svg>Paper (soon)</a>
+    <a class="btn soon" aria-disabled="true" title="Available after the review">
+      <svg viewBox="0 0 24 24"><path d="M12 3C7 3 4 4.6 4 6.5v11C4 19.4 7 21 12 21s8-1.6 8-3.5v-11C20 4.6 17 3 12 3zm0 2c3.9 0 6 1.1 6 1.5S15.9 8 12 8 6 6.9 6 6.5 8.1 5 12 5z"/></svg>Dataset (soon)</a>
+    <a class="btn" href="#videos"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Videos</a>
+    <a class="btn" href="#results"><svg viewBox="0 0 24 24"><path d="M4 20h16v-2H4zm2-4h3V9H6zm5 0h3V4h-3zm5 0h3v-5h-3z"/></svg>Results</a>
+    <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4v-2H7V6h2zm6 0v2h2v12h-2v2h4V4z"/></svg>BibTeX</a>
+  </nav>
 </header>
 
-<div class="wrap hero">
-  <video src="assets/videos/floor2_clip.mp4" poster="assets/videos/floor2_poster.jpg" autoplay muted loop playsinline
-         preload="auto" aria-label="Handheld walk on floor 2"></video>
-  <p class="cap">A handheld walk on an active construction site. Left, the LiDAR map grows over the BIM walls (blue).
-    Right, the camera at the same time. Every person is blurred.</p>
+<div class="container wide teaser">
+  <video src="assets/videos/teaser.mp4" poster="assets/videos/teaser_poster.jpg" autoplay muted loop playsinline
+         preload="auto" aria-label="Handheld walks on four floors of a building under construction"></video>
+  <p class="tagline">Global LiDAR localization in the BIM of a building <b>under construction</b>.
+    No initial guess. No IMU. No training data.</p>
 </div>
 
-<main class="wrap">
-  <section style="border-top:none;margin-top:12px;padding-top:24px">
-    <p class="lead">Localizing LiDAR scans in the Building Information Model (BIM) is a key step for progress monitoring
-      and construction robotics. During construction, the scan and the BIM do not agree. Walls may not be built yet,
-      stud framing is often open, and equipment and materials occupy spaces that are designed as free.</p>
-    <p>In this work, we match the scan and the BIM by their shared structure instead of their points. Both are
-      abstracted into the same hierarchy of points, elements and configurations. Configurations propose poses,
-      elements rank them, and points refine and verify the best candidates. The score only counts scan structure that
-      the BIM explains. Deviations therefore remove support from the true pose without penalizing it. The method needs
-      no initial guess, no IMU and no training data.</p>
-    <div class="stats">
-      <div class="stat"><b>88–95%</b><span>of construction-site submaps localized at every submap length</span></div>
-      <div class="stat"><b>+16–36</b><span>percentage points over LiDAR2BIM on the construction site</span></div>
-      <div class="stat"><b>5.0 cm</b><span>median deviation on SLABIM, 95.4% success</span></div>
-      <div class="stat"><b>~1 s</b><span>per submap on a multi-core CPU, about 3× faster than LiDAR2BIM</span></div>
-    </div>
+<main class="container">
+  <div class="numbers">
+    <div class="num"><b>88–95%</b><span>of construction-site submaps localized, at every length</span></div>
+    <div class="num"><b>+36 pts</b><span>over LiDAR2BIM on 3 m submaps</span></div>
+    <div class="num"><b>5.0 cm</b><span>median deviation on SLABIM</span></div>
+    <div class="num"><b>~1 s</b><span>per submap, 3× faster than LiDAR2BIM</span></div>
+  </div>
+
+  <hr class="sep">
+  <section class="abstract">
+    <h2>Abstract</h2>
+    <p>Localizing LiDAR scans in the Building Information Model (BIM) is a key step for progress monitoring and
+      construction robotics. During construction, the scan and the BIM do not agree. Walls may not be built yet, stud
+      framing is often open, and equipment and materials occupy spaces that are designed as free. In this work, we
+      propose a global localization method that matches the scan and the BIM by their shared structure instead of
+      their points. We abstract both into the same hierarchy of points, elements and configurations. Elements are
+      walls, door openings and columns. Configurations are arrangements of elements that fix a local frame.
+      Configurations propose poses, elements rank them, and points refine and verify the best candidates. The score
+      only counts scan structure that the BIM explains. Deviations therefore remove support from the true pose
+      without penalizing it. The method needs no initial guess, no IMU and no training data. We evaluate on scans from
+      an active construction site, which we release as a dataset. Our method localizes 88–95% of submaps at every
+      submap length and is the only evaluated method above 85% at all lengths. It localizes 16–36 percentage points
+      more submaps than LiDAR2BIM. On a public benchmark in a finished building, it localizes 95.4% of submaps with a
+      median deviation of 5.0 cm from the reference poses, compared to 90.8% and 8.1 cm for LiDAR2BIM. On a
+      multi-core CPU, it is also about three times faster than LiDAR2BIM, at about one second per submap.</p>
   </section>
 
-  <section id="method">
+  <hr class="sep">
+  <section class="cmp">
+    <h2>Why Structure?</h2>
+    <p>A building under construction never matches its model. A score that penalizes every mismatch punishes the
+      true pose for each wall that is not built yet. We only count scan structure that the BIM explains. Missing structure lowers the support of the
+      right answer, but never votes for a wrong one.</p>
+    <figure><img src="assets/compare.png" alt="Ground truth, ours and LiDAR2BIM on one submap with 60% of the visible walls removed." loading="lazy"></figure>
+    <p class="cap">A SLABIM submap with 60% of its visible walls removed (red, left). <b class="ok">Ours: 0.05 m.</b>
+      <b class="bad">LiDAR2BIM: 94 m off.</b></p>
+  </section>
+
+  <hr class="sep">
+  <section>
     <h2>Method</h2>
-    <div class="fig"><img class="light" src="assets/method.png" alt="The method: the same three-level hierarchy for the BIM and the scan, matched top-down." loading="lazy"></div>
-    <p class="cap">Left, the same three-level hierarchy is built upward from the points, once per floor for the BIM and
-      once per submap for the self-levelled scan. Right, matching runs downward. Configuration correspondences propose
-      poses, elements rank them, and points verify and refine the best candidates.</p>
-    <p>Elements are walls, door openings and columns. Configurations are arrangements of elements that fix a local
-      frame. One configuration match proposes a full pose, so the search needs no initial guess. About 10<sup>5</sup>
-      proposals are ranked by how much observed structure each one explains. Only the best 40 reach the point level.
-      Virtual corners extend walls that stop short of each other, so short submaps without a complete corner still
-      propose the right pose.</p>
+    <p>The scan and the BIM are abstracted into the same three-level hierarchy. Matching runs top-down.</p>
+    <ul class="bul">
+      <li><b>Configurations propose.</b> One pair of matched configurations fixes a full pose. About 10<sup>5</sup>
+        proposals cover the floor, so no initial guess is needed.</li>
+      <li><b>Elements rank.</b> Each proposal is scored by the walls, door openings and columns it explains. Only scan
+        structure that the BIM explains counts.</li>
+      <li><b>Points verify.</b> The best 40 are refined and verified against the BIM at the point level, down to one
+        answer.</li>
+    </ul>
+    <figure><img src="assets/method.png" alt="The method: the same hierarchy for BIM and scan, matched top-down." loading="lazy"></figure>
+    <p class="cap">Left, the hierarchy built upward for the BIM (once per floor) and the scan (per submap). Right,
+      matching runs downward, from 1.4×10<sup>5</sup> proposals to one pose.</p>
   </section>
 
-  <section id="dataset">
-    <h2>The construction-site dataset</h2>
-    <p>Four handheld walks with a 16-beam LiDAR and a camera, one on each of four floors of a laboratory building under
-      construction. Several floors have open stud framing and no finishes. The BIM is the project's design model, cut
-      into one map per floor.</p>
-    <div class="fig"><img class="light" src="assets/dataset.png" alt="One walk on each of four floors: camera frames, a local LiDAR-on-BIM match, and the whole floor." loading="lazy"></div>
-    <p class="cap">(a) Camera frames. (b) 20 s of LiDAR at the ground-truth pose over the BIM walls, 1.0 to 2.0 m above
-      the floor. Blue points lie within 10 cm of a BIM wall. Orange points do not, and are mostly clutter, scaffolding
-      and walls not yet built. (c) The whole floor. Green is the walk with trusted ground truth. The box marks (b).</p>
-
-    <table>
-      <thead><tr><th>Walk</th><th>Duration</th><th>Path</th></tr></thead>
-      <tbody>
-        <tr><td>Floor 1</td><td>11 min</td><td>258 m</td></tr>
-        <tr><td>Floor 2</td><td>9 min</td><td>213 m</td></tr>
-        <tr><td>Floor 3</td><td>10 min</td><td>184 m</td></tr>
-        <tr><td>Floor 4, open stud framing</td><td>6 min</td><td>125 m</td></tr>
-      </tbody>
-    </table>
-
-    <p>The ground truth was computed before any evaluated method was run. LiDAR odometry is anchored to the BIM by a
-      whole-floor search over long path segments, then corrected per 30 s segment by a local search and 4-DoF ICP. A
-      segment is trusted only if its alignment is unique, well conditioned and fits at least 40% of its points within
-      0.1 m. Queries hold the scans of the last 3, 10 or 30 m of path, moved to a hidden frame. 672 of 907 queries lie
-      in trusted segments and form the test set.</p>
-
-    <h3>The walks</h3>
-    <p>Each video plays a whole walk at 10×. Left, the LiDAR map (dark) accumulates over the BIM walls (blue) in a
-      60 m window around the sensor. The trajectory is green where the ground truth is trusted and orange where it is
-      flagged. Right, the camera at the same time. Rides on the construction hoist between floors are cut.</p>
-    <div class="grid2">
-      <div class="floorcard"><h4>Floor 1 <small>· 11 min at 10×</small></h4>
-        <video src="assets/videos/floor1_flythrough.mp4" poster="assets/videos/floor1_poster.jpg" controls muted playsinline preload="none"></video></div>
-      <div class="floorcard"><h4>Floor 2 <small>· 9 min at 10×</small></h4>
-        <video src="assets/videos/floor2_flythrough.mp4" poster="assets/videos/floor2_poster.jpg" controls muted playsinline preload="none"></video></div>
-      <div class="floorcard"><h4>Floor 3 <small>· 10 min at 10×</small></h4>
-        <video src="assets/videos/floor3_flythrough.mp4" poster="assets/videos/floor3_poster.jpg" controls muted playsinline preload="none"></video></div>
-      <div class="floorcard"><h4>Floor 4 <small>· open studs · 6 min at 10×</small></h4>
-        <video src="assets/videos/floor4_flythrough.mp4" poster="assets/videos/floor4_poster.jpg" controls muted playsinline preload="none"></video></div>
+  <hr class="sep">
+  <section id="videos">
+    <h2>A Construction-Site Dataset</h2>
+    <p>Four handheld walks with a 16-beam LiDAR and a camera, one on each of four floors of a laboratory building
+      under construction. 36 minutes and 780 m of open studs, bare drywall, scaffolding and stored material, with
+      ground truth in the BIM frame. Every person is blurred.</p>
+    <div class="two">
+      <div><h4>Floor 1</h4><video src="assets/videos/floor1_teaser.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div><h4>Floor 2</h4><video src="assets/videos/floor2_teaser.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+      <!-- floor3 / floor4 teasers: added after their frame check -->
     </div>
+    <p class="cap">One minute of each walk at 6×. Left, the LiDAR map grows over the BIM walls (blue) along the
+      ground-truth path. Right, the camera.</p>
+    <h3>As-built vs. as-designed</h3>
+    <figure><img src="assets/dataset.png" alt="Camera frames, a local LiDAR-on-BIM match and the whole floor for each walk." loading="lazy"></figure>
+    <p class="cap">(a) Camera. (b) LiDAR at the ground-truth pose over the BIM walls. Blue lies within 10 cm of a BIM
+      wall. Orange does not, and is mostly clutter, scaffolding and walls not yet built. (c) The whole floor and walk.</p>
   </section>
 
+  <hr class="sep">
   <section id="results">
     <h2>Results</h2>
     <h3 style="margin-top:0">Localization on the construction site</h3>
-    <div class="fig"><img class="light" src="assets/results_construction.png" alt="Success rate by submap length on the four test walks. Ours: 94.5, 95.2 and 88.3 percent." loading="lazy"></div>
-    <p class="cap">Success at 0.5 m / 5° on the four test walks, by the length of path the submap covers. A query
-      without an estimate counts as a failure.</p>
-    <p>Our method is the only one above 85% at every length. LiDAR2BIM stays below 75% at every length. Sequential
-      PadLoc leads by 0.9 points on the shortest submaps but falls to 50.7% on the longest, where its error accumulates
-      along the path. Virtual corners add 7.2, 3.9 and 2.0 points. They matter most on short submaps, where walls often
-      stop before they meet.</p>
-
-    <h3>Alignment on SLABIM</h3>
-    <p>630 test submaps of a finished university building. Errors are relative to the benchmark's reference poses,
-      over the 560 submaps that both methods localize.</p>
     <table>
-      <thead><tr><th>Method</th><th>Success (%)</th><th>Translation median (cm)</th><th>Translation p90 (cm)</th><th>Yaw median (°)</th></tr></thead>
+      <thead><tr><th>Method</th><th>3 m ↑</th><th>10 m ↑</th><th>30 m ↑</th></tr></thead>
       <tbody>
-        <tr><td>LiDAR2BIM</td><td>90.8</td><td>8.1</td><td>23.8</td><td>0.16</td></tr>
-        <tr class="ours"><td>Ours</td><td>95.4</td><td>5.0</td><td>11.9</td><td>0.08</td></tr>
+        <tr><td>LiDAR2BIM</td><td>58.2</td><td>71.3</td><td>72.7</td></tr>
+        <tr><td>PadLoc, merged</td><td>73.0</td><td>67.0</td><td>82.4</td></tr>
+        <tr><td>PadLoc, sequential</td><td><b>95.4</b></td><td>94.3</td><td>50.7</td></tr>
+        <tr><td>CLIPPER</td><td>10.5</td><td>21.7</td><td>22.0</td></tr>
+        <tr class="ours"><td><b>Ours</b></td><td>94.5</td><td><b>95.2</b></td><td><b>88.3</b></td></tr>
+        <tr><td>Ours w/o virtual corners</td><td>87.3</td><td>91.3</td><td>86.3</td></tr>
       </tbody>
     </table>
-    <p class="cap">All baselines were run by us on the same inputs. No number is taken from a publication.</p>
+    <p class="tnote">Success (%) at 0.5 m / 5° on 672 queries from the four test walks, by the length of path the submap
+      covers. No estimate counts as a failure.</p>
+    <p style="margin-top:16px">Ours is the only method above 85% at every length. Sequential PadLoc accumulates error
+      along the path and falls to 50.7% on 30 m submaps.</p>
+
+    <h3>Alignment on SLABIM</h3>
+    <table>
+      <thead><tr><th>Method</th><th>Success (%) ↑</th><th>Median (cm) ↓</th><th>p90 (cm) ↓</th><th>Yaw median (°) ↓</th></tr></thead>
+      <tbody>
+        <tr><td>LiDAR2BIM</td><td>90.8</td><td>8.1</td><td>23.8</td><td>0.16</td></tr>
+        <tr class="ours"><td><b>Ours</b></td><td><b>95.4</b></td><td><b>5.0</b></td><td><b>11.9</b></td><td><b>0.08</b></td></tr>
+      </tbody>
+    </table>
+    <p class="tnote">630 test submaps of a finished building. Errors relative to the reference poses, over the 560
+      submaps both methods localize. All baselines run by us on the same inputs.</p>
   </section>
 
-  <section id="privacy">
-    <h2>Privacy</h2>
-    <div class="note">Every person in the camera footage is blurred. A person detector blurs whole bodies, a face
-      detector covers close-ups, and each box is held for several frames to cover missed detections. Every clip was
-      checked by hand. The building and the recording team are not named during the review.</div>
+  <hr class="sep">
+  <section id="bibtex">
+    <h2>BibTeX</h2>
+<pre>@inproceedings{anonymous_structural_consensus,
+  title     = {Hierarchical Structural Consensus for Global LiDAR Localization
+               and Alignment in BIM under As-Built Deviation},
+  author    = {Anonymous},
+  booktitle = {Under review},
+}</pre>
   </section>
 </main>
 
-<footer class="wrap">Anonymous project page for a double-blind submission.</footer>
+<footer class="container">Anonymous project page for a double-blind submission.</footer>
 </body>
 </html>
