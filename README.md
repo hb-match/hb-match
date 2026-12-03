@@ -4,5 +4,5 @@ Anonymous project page for a double-blind submission.
 
 **Project page: https://hb-match.github.io/hb-match/**
 
-The page shows the method, the construction-site dataset with videos of every walk, and the main results.
+The page shows the method, the construction-site dataset with short teaser videos, and the main results.
 Every person in the camera footage is blurred.
