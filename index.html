@@ -68,7 +68,6 @@
 <body>
 
 <header class="container hero-head">
-  <p class="short">Structure, not points</p>
   <h1>Hierarchical Structural Consensus for Global LiDAR Localization and Alignment in BIM under As-Built Deviation</h1>
   <p class="authors">Anonymous Authors</p>
   <p class="affil">Under double-blind review</p>
@@ -92,29 +91,28 @@
 
 <main class="container">
   <div class="numbers">
-    <div class="num"><b>88–95%</b><span>of construction-site submaps localized, at every length</span></div>
-    <div class="num"><b>+36 pts</b><span>over LiDAR2BIM on 3 m submaps</span></div>
-    <div class="num"><b>5.0 cm</b><span>median deviation on SLABIM</span></div>
-    <div class="num"><b>~1 s</b><span>per submap, 3× faster than LiDAR2BIM</span></div>
+    <div class="num"><b>84–88%</b><span>of construction-site submaps localized, at every length</span></div>
+    <div class="num"><b>+41 pts</b><span>over LiDAR2BIM on 3 m submaps</span></div>
+    <div class="num"><b>4.8 cm</b><span>median deviation on SLABIM</span></div>
+    <div class="num"><b>3×</b><span>faster than LiDAR2BIM on a multi-core CPU</span></div>
   </div>
 
   <hr class="sep">
   <section class="abstract">
     <h2>Abstract</h2>
-    <p>Localizing LiDAR scans in the Building Information Model (BIM) is a key step for progress monitoring and
-      construction robotics. During construction, the scan and the BIM do not agree. Walls may not be built yet, stud
-      framing is often open, and equipment and materials occupy spaces that are designed as free. In this work, we
-      propose a global localization method that matches the scan and the BIM by their shared structure instead of
-      their points. We abstract both into the same hierarchy of points, elements and configurations. Elements are
-      walls, door openings and columns. Configurations are arrangements of elements that fix a local frame.
-      Configurations propose poses, elements rank them, and points refine and verify the best candidates. The score
-      only counts scan structure that the BIM explains. Deviations therefore remove support from the true pose
-      without penalizing it. The method needs no initial guess, no IMU and no training data. We evaluate on scans from
-      an active construction site, which we release as a dataset. Our method localizes 88–95% of submaps at every
-      submap length and is the only evaluated method above 85% at all lengths. It localizes 16–36 percentage points
-      more submaps than LiDAR2BIM. On a public benchmark in a finished building, it localizes 95.4% of submaps with a
-      median deviation of 5.0 cm from the reference poses, compared to 90.8% and 8.1 cm for LiDAR2BIM. On a
-      multi-core CPU, it is also about three times faster than LiDAR2BIM, at about one second per submap.</p>
+    <p>Localizing LiDAR scans in Building Information Models (BIMs) is a key step for progress monitoring and
+      construction robotics. During construction, scans and BIMs may disagree depending on the project progress and
+      status, in which walls may not yet be built, stud framing remains open, and equipment and materials occupy
+      spaces designed to be free. We propose a global localization method that matches scans to BIMs through shared
+      structure, abstracting both into a common hierarchy of points, elements, and configurations. Elements comprise
+      walls, door openings, and columns; configurations capture arrangements of elements that define a local frame.
+      Configurations propose poses, elements rank them, and points refine and verify the best candidates. We evaluate
+      on scans from an active construction site, which we release as a dataset. Our method localizes 84–88% of
+      submaps, matching or exceeding the evaluated registration and localization baselines. Compared with LiDAR2BIM,
+      it improves localization success by 23–41 percentage points while running 3× faster. On SLABIM, a
+      finished-building benchmark, it localizes 95.7% of submaps with a median deviation of 4.8 cm from the reference
+      poses over the submaps it localizes. These results demonstrate applicability across both incomplete
+      construction environments and finished buildings.</p>
   </section>
 
   <hr class="sep">
@@ -137,8 +135,8 @@
         proposals cover the floor, so no initial guess is needed.</li>
       <li><b>Elements rank.</b> Each proposal is scored by the walls, door openings and columns it explains. Only scan
         structure that the BIM explains counts.</li>
-      <li><b>Points verify.</b> The best 40 are refined and verified against the BIM at the point level, down to one
-        answer.</li>
+      <li><b>Points verify.</b> The best 40 are scored against the BIM at the point level. The best 5 are refined by
+        ICP, down to one answer.</li>
     </ul>
     <figure><img src="assets/method.png" alt="The method: the same hierarchy for BIM and scan, matched top-down." loading="lazy"></figure>
     <p class="cap">Left, the hierarchy built upward for the BIM (once per floor) and the scan (per submap). Right,
@@ -166,33 +164,36 @@
   <hr class="sep">
   <section id="results">
     <h2>Results</h2>
-    <h3 style="margin-top:0">Localization on the construction site</h3>
+    <h3 style="margin-top:0">Localization</h3>
     <table>
-      <thead><tr><th>Method</th><th>3 m ↑</th><th>10 m ↑</th><th>30 m ↑</th></tr></thead>
+      <thead><tr><th>Method</th><th>3 m ↑</th><th>10 m ↑</th><th>30 m ↑</th><th>SLABIM ↑</th></tr></thead>
       <tbody>
-        <tr><td>LiDAR2BIM</td><td>58.2</td><td>71.3</td><td>72.7</td></tr>
-        <tr><td>PadLoc, merged</td><td>73.0</td><td>67.0</td><td>82.4</td></tr>
-        <tr><td>PadLoc, sequential</td><td><b>95.4</b></td><td>94.3</td><td>50.7</td></tr>
-        <tr><td>CLIPPER</td><td>10.5</td><td>21.7</td><td>22.0</td></tr>
-        <tr class="ours"><td><b>Ours</b></td><td>94.5</td><td><b>95.2</b></td><td><b>88.3</b></td></tr>
-        <tr><td>Ours w/o virtual corners</td><td>87.3</td><td>91.3</td><td>86.3</td></tr>
+        <tr><td>LiDAR2BIM</td><td>45.6</td><td>56.5</td><td>60.6</td><td>91.4</td></tr>
+        <tr><td>PadLoc, merged</td><td>62.2</td><td>57.5</td><td>78.3</td><td>70.0</td></tr>
+        <tr><td>PadLoc, sequential</td><td>84.5</td><td>84.9</td><td>47.4</td><td>–</td></tr>
+        <tr><td>CLIPPER</td><td>8.4</td><td>18.6</td><td>17.7</td><td>60.7</td></tr>
+        <tr class="ours"><td><b>Ours</b></td><td><b>86.1</b></td><td><b>88.1</b></td><td><b>83.5</b></td><td><b>95.7</b></td></tr>
+        <tr><td>Ours w/o virtual corners</td><td>78.0</td><td>81.8</td><td>79.9</td><td>96.2</td></tr>
       </tbody>
     </table>
-    <p class="tnote">Success (%) at 0.5 m / 5° on 672 queries from the four test walks, by the length of path the submap
-      covers. No estimate counts as a failure.</p>
-    <p style="margin-top:16px">Ours is the only method above 85% at every length. Sequential PadLoc accumulates error
-      along the path and falls to 50.7% on 30 m submaps.</p>
+    <p class="tnote">Success (%) at 0.5 m / 5°. Construction site: 830 queries from the four walks, by the length of path
+      the submap covers. SLABIM: all 676 submaps of its ten sessions. No estimate counts as a failure. Sequential PadLoc
+      needs per-scan sensor poses, which the available SLABIM release does not provide.</p>
+    <p style="margin-top:16px">Ours is the only method above 80% at every length. Sequential PadLoc accumulates heading
+      error along the path and falls to 47.4% on 30 m submaps.</p>
 
     <h3>Alignment on SLABIM</h3>
     <table>
-      <thead><tr><th>Method</th><th>Success (%) ↑</th><th>Median (cm) ↓</th><th>p90 (cm) ↓</th><th>Yaw median (°) ↓</th></tr></thead>
+      <thead><tr><th>Method</th><th>Median (cm) ↓</th><th>p90 (cm) ↓</th><th>Yaw median (°) ↓</th></tr></thead>
       <tbody>
-        <tr><td>LiDAR2BIM</td><td>90.8</td><td>8.1</td><td>23.8</td><td>0.16</td></tr>
-        <tr class="ours"><td><b>Ours</b></td><td><b>95.4</b></td><td><b>5.0</b></td><td><b>11.9</b></td><td><b>0.08</b></td></tr>
+        <tr><td>LiDAR2BIM</td><td>6.2</td><td>16.9</td><td>0.14</td></tr>
+        <tr><td>PadLoc, merged</td><td>7.7</td><td>16.4</td><td>0.43</td></tr>
+        <tr><td>CLIPPER</td><td><b>3.5</b></td><td>10.3</td><td><b>0.06</b></td></tr>
+        <tr class="ours"><td><b>Ours</b></td><td>3.9</td><td><b>8.9</b></td><td><b>0.06</b></td></tr>
       </tbody>
     </table>
-    <p class="tnote">630 test submaps of a finished building. Errors relative to the reference poses, over the 560
-      submaps both methods localize. All baselines run by us on the same inputs.</p>
+    <p class="tnote">Planar position and yaw error relative to the reference poses, over the 353 submaps that all four
+      methods localize. CLIPPER is refined by our 4-DoF ICP. All baselines run by us on the same inputs.</p>
   </section>
 
   <hr class="sep">
